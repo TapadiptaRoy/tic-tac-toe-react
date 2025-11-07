@@ -26,12 +26,12 @@ const checkWinner = (board) => {
   for (let combo of winningCombinations) {
     const [a, b, c] = combo;
     if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-      setWinner(board[a]); // store the symbol ("X" or "O")
+      // setWinner(board[a]); // store the symbol ("X" or "O")
       setWinningCells(combo); // store the indices of the winning line
-      return true;
+      return board[a];
     }
   }
-  return false;
+  return null;
 };
 
 
@@ -58,9 +58,7 @@ const checkWinner = (board) => {
     return;
   }
 
-  setCurrentPlayer(
-    currentPlayer.symbol === "X" ? player2 : player1
-  );
+  setCurrentPlayer(currentPlayer.symbol === "X" ? player2 : player1);
 };
 
 
@@ -129,7 +127,7 @@ const checkWinner = (board) => {
       </div>
           {winner && (
   <div className="winner-message">
-    <h1> {winner === "X" ? player1.name : player2.name}  Wins!</h1>
+    <h1> {winner.symbol === "X" ? player1.name : player2.name}  Wins!</h1>
   </div>
 )}
 {isDraw && (
