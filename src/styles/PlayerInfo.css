@@ -1,0 +1,96 @@
+.player-info-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Base player card */
+.player-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 230px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+  cursor: pointer;
+  outline: none;
+  border: 2px solid transparent; /* default - no outline */
+}
+
+/* Hover highlight (transient) */
+.player-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Permanently selected by user (click)
+.player-card.selected {
+  border-color: #ffffff;
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.18);
+  transform: translateY(-6px) scale(1.02);
+} */
+
+/* Active turn highlight (different from selected) */
+.player-card.active-turn {
+  /* subtle glowing ring to indicate it's the current turn */
+  box-shadow: 0 8px 26px rgba(255, 255, 255, 0.12),
+              0 0 24px rgba(255, 255, 255, 0.06) inset;
+  transform: translateY(-3px);
+}
+.player-name.active-player {
+  background-color: #e3f2fd;
+  border: 2px solid #42a5f5;
+  box-shadow: 0 0 10px rgba(66, 165, 245, 0.6);
+  transition: all 0.3s ease;
+}
+
+
+/* If both selected & active-turn, combine styles gracefully */
+.player-card.selected.active-turn {
+  box-shadow: 0 12px 36px rgba(255, 255, 255, 0.25), 0 0 28px rgba(255, 255, 255, 0.08) inset;
+  transform: translateY(-8px) scale(1.03);
+}
+
+/* Left side containing name & small text */
+.player-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Player name input style */
+.player-name {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: left;
+  outline: none;
+  width: 120px;
+}
+
+/* smaller sub text for symbol label */
+.player-sub {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 4px;
+}
+
+/* Symbol on the right */
+.player-symbol {
+  font-size: 1.6rem;
+  user-select: none;
+}
+.player:hover{
+  border: 2px solid #4caf50;
+  transform:scale(1.02);
+}
